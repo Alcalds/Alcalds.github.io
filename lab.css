@@ -1,0 +1,10 @@
+/* Shared scene-control base styles retained after the six individual redesigns. */
+.lab-demo{background:var(--surface);border:1px solid var(--border);padding:clamp(15px,2.5vw,28px);min-width:0}
+.lab-demo button{background:var(--text);color:var(--bg);padding:10px 14px;border:1px solid var(--text);cursor:pointer;min-height:44px;font-size:13px;font-weight:700}
+.lab-demo button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.lab-demo button:hover{opacity:.8}
+.lab-demo button:disabled{opacity:.5;cursor:default}
+.lab-demo label{display:block;font-size:13px;font-weight:700;margin:10px 0}
+.lab-demo input:not([type=checkbox]),.lab-demo select,.lab-demo textarea{display:block;width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:9px;margin-top:6px;font:inherit;accent-color:var(--accent)}
+.lab-demo input[type=range]{padding:0;height:28px}
+.lab-demo textarea{resize:vertical}

@@ -3,9 +3,10 @@ const navMenu = document.getElementById("navMenu");
 const themeButton = document.getElementById("themeButton");
 const currentYear = document.getElementById("currentYear");
 
-currentYear.textContent = new Date().getFullYear();
+if (currentYear) currentYear.textContent = new Date().getFullYear();
 
 function closeMenu() {
+  if (!navMenu || !menuButton) return;
   navMenu.classList.remove("open");
   menuButton.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
@@ -13,13 +14,20 @@ function closeMenu() {
   document.body.classList.remove("menu-open");
 }
 
-menuButton.addEventListener("click", () => {
+menuButton?.addEventListener("click", () => {
   const willOpen = !navMenu.classList.contains("open");
   navMenu.classList.toggle("open", willOpen);
   menuButton.classList.toggle("open", willOpen);
   menuButton.setAttribute("aria-expanded", String(willOpen));
   menuButton.setAttribute("aria-label", willOpen ? "Close navigation" : "Open navigation");
   document.body.classList.toggle("menu-open", willOpen);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menuButton.focus();
+  }
 });
 
 document.querySelectorAll(".nav-menu a").forEach((link) => {
@@ -30,17 +38,29 @@ window.addEventListener("resize", () => {
   if (window.innerWidth > 960) closeMenu();
 });
 
-const savedTheme = localStorage.getItem("joselito-portfolio-theme");
+let savedTheme; try { savedTheme = localStorage.getItem("joselito-portfolio-theme"); } catch (_) {}
 if (savedTheme === "dark") {
   document.body.classList.add("dark");
 }
 
-themeButton.addEventListener("click", () => {
+function syncThemeState() {
+  const dark = document.body.classList.contains("dark");
+  themeButton?.setAttribute("aria-pressed", String(dark));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#18221f" : "#f7f4eb");
+}
+syncThemeState();
+
+themeButton?.addEventListener("click", () => {
   document.body.classList.toggle("dark");
-  localStorage.setItem(
+  syncThemeState();
+  try { localStorage.setItem(
     "joselito-portfolio-theme",
     document.body.classList.contains("dark") ? "dark" : "light"
-  );
+  ); } catch (_) {}
+});
+
+document.querySelector('.skip-link')?.addEventListener('click', () => {
+  document.getElementById('main-content')?.focus({preventScroll:true});
 });
 
 const revealElements = document.querySelectorAll(".reveal");
@@ -59,7 +79,7 @@ const revealObserver = new IntersectionObserver(
 revealElements.forEach((element) => revealObserver.observe(element));
 
 const sections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll(".nav-menu > a");
+const navLinks = document.querySelectorAll('.nav-menu > a[href^="#"]');
 
 const sectionObserver = new IntersectionObserver(
   (entries) => {
@@ -83,27 +103,6 @@ sections.forEach((section) => sectionObserver.observe(section));
 const inquiryType = document.getElementById("inquiryType");
 const contactSubject = document.getElementById("contactSubject");
 const contactMessage = document.getElementById("contactMessage");
-
-document.querySelectorAll("[data-contact-intent]").forEach((link) => {
-  link.addEventListener("click", () => {
-    const intent = link.dataset.contactIntent;
-
-    if (intent === "cv" && inquiryType && contactSubject && contactMessage) {
-      inquiryType.value = "Request detailed CV";
-      contactSubject.value = "Request for Joselito Alcalde's Detailed CV";
-
-      if (!contactMessage.value.trim()) {
-        contactMessage.value =
-          "Hello Joselito,\\n\\nI would like to request a copy of your detailed CV for a potential opportunity. Please let me know if you require any additional information.\\n\\nThank you.";
-      }
-
-      window.setTimeout(() => {
-        const nameField = document.querySelector('#contactForm input[name="name"]');
-        if (nameField) nameField.focus({ preventScroll: true });
-      }, 650);
-    }
-  });
-});
 
 // Update subject suggestions when inquiry type changes.
 if (inquiryType && contactSubject) {
@@ -145,9 +144,11 @@ async function copyPortfolioEmail() {
     temporaryInput.style.opacity = "0";
     document.body.appendChild(temporaryInput);
     temporaryInput.select();
-    document.execCommand("copy");
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (_) {}
     temporaryInput.remove();
-    copyStatus.textContent = "Email address copied.";
+    copyEmailButton.focus({ preventScroll: true });
+    copyStatus.textContent = copied ? "Email address copied." : "Copy unavailable. Select the email address to copy manually.";
   }
 
   window.setTimeout(() => {

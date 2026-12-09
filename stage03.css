@@ -1,0 +1,19 @@
+/* Stage 03: homepage personal introduction only. */
+.v14 .personal-story{background:#e8ecdf;color:#222722;padding:clamp(38px,5vw,72px) 0;border-top:1px solid #d4dbcc;border-bottom:1px solid #d4dbcc;scroll-margin-top:92px}
+.v14 .personal-inner{width:min(1100px,calc(100% - 96px));margin-inline:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,82px);align-items:start}
+.personal-heading,.personal-body{min-width:0}
+.personal-label{font-size:13px;line-height:1.4;font-weight:700;color:#397356;margin:0 0 15px}
+.personal-heading h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.5rem,4.7vw,4.3rem);letter-spacing:-.05em;line-height:1.04;margin:0 0 20px;color:inherit;max-width:10ch}
+.personal-context{font-size:16px;line-height:1.65;color:#48554a;max-width:33ch;margin:0;padding-top:16px;border-top:1px solid #b6c4b3}
+.personal-body>p{font-size:16px;line-height:1.7;margin:0 0 16px;color:#343e35;max-width:64ch}
+.personal-ai{margin:22px 0 12px;border-left:3px solid #397356;padding:1px 0 2px 16px}
+.personal-ai h3{font-size:15px;line-height:1.4;letter-spacing:0;margin:0 0 6px;color:#254b37}
+.personal-ai p{font-size:15px;line-height:1.65;color:#343e35;margin:0;max-width:60ch}
+.personal-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;color:#2746b8;text-decoration:underline;text-underline-offset:4px;margin-top:4px}
+.personal-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+body.dark .personal-story{background:#293b32;color:#f5f1e7;border-color:#465a4d}
+body.dark .personal-label,body.dark .personal-ai h3{color:#b6d9bb}
+body.dark .personal-context,body.dark .personal-body>p,body.dark .personal-ai p{color:#dce5d9}
+body.dark .personal-context{border-color:#607365}body.dark .personal-ai{border-color:#95ba9a}body.dark .personal-link{color:#bdcaff}
+@media(max-width:960px){.v14 .personal-inner{width:calc(100% - 48px);gap:28px}.personal-heading h2{font-size:clamp(2.5rem,5.5vw,3.6rem)}}
+@media(max-width:650px){.v14 .personal-story{padding:30px 0 32px}.v14 .personal-inner{width:calc(100% - 36px);grid-template-columns:1fr;gap:20px}.personal-label{margin-bottom:9px}.personal-heading h2{font-size:clamp(2.45rem,10vw,3.4rem);margin-bottom:13px;max-width:13ch}.personal-context{padding-top:11px;max-width:none;font-size:15px}.personal-body>p{font-size:15px;line-height:1.65;margin-bottom:13px}.personal-ai{margin-top:17px;padding-left:12px}.personal-ai p{font-size:14px}}
