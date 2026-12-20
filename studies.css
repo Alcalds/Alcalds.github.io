@@ -1,0 +1,102 @@
+/* Experiments 04–06 inherit the studio typography and theme. */
+.lab-workbench :is(#analytics,#prompt,#responsive).lab-section{
+ --paper:#fff;--wash:#e9f0ea;--pine:#205748;
+ --bi-paper:var(--paper);--bi-soft:var(--wash);--bi-ink:var(--ink81);--bi-muted:var(--sub81);--bi-line:var(--line81);--bi-accent:var(--pine);
+ --brief-paper:var(--paper);--brief-soft:var(--wash);--brief-ink:var(--ink81);--brief-muted:var(--sub81);--brief-line:var(--line81);--brief-accent:var(--pine);--brief-ok:var(--pine);
+ --rs-paper:var(--paper);--rs-soft:var(--wash);--rs-ink:var(--ink81);--rs-muted:var(--sub81);--rs-line:var(--line81);--rs-accent:var(--pine);
+ font:16px/1.5 Manrope,sans-serif;color:var(--ink81);background:var(--paper81);padding:clamp(24px,3vw,44px) 0;scroll-margin-top:0
+}
+.lab-workbench.dark :is(#analytics,#prompt,#responsive).lab-section{--paper:#1d332f;--wash:#284740;--pine:#c3e7d4;--bi-on:#336c55}
+:is(#analytics,#prompt,#responsive) .container{width:min(91%,1160px);max-width:none}
+:is(#analytics,#prompt,#responsive) :is(h2,h4,button,select,input){font-family:inherit}
+:is(#analytics,#prompt,#responsive) button{min-height:41px;cursor:pointer}
+:is(#analytics,#prompt,#responsive) button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}
+:is(#analytics,#prompt,#responsive) :is(.bi-intro,.rs-intro,.brief-intro){margin:0 0 24px}
+:is(#analytics,#prompt,#responsive) h2{font-size:clamp(2rem,4vw,3.65rem);line-height:1.12;font-weight:700;letter-spacing:-.06em;color:var(--ink81)}
+:is(#analytics,#prompt,#responsive) h2 em{font:italic 1em Lora,serif;color:var(--sub81)}
+.index83{display:block;font:600 12px/1.4 monospace;color:var(--pine);margin-bottom:8px}
+:is(.bi-intro,.rs-intro,.brief-intro)>p{font-size:15px;color:var(--sub81);line-height:1.55}
+#analytics .bi-kpis{background:#163c35;color:white}
+#analytics .bi-kpis strong{font:700 clamp(1.85rem,3vw,2.65rem)/1.15 Manrope,sans-serif;letter-spacing:-.05em}
+#analytics .bi-kpis>div{border-color:#48665c}
+#analytics .bi-kpis :is(small,span){color:#dfebe5;font-size:12px}
+#analytics .bi-kpis>div:nth-child(3) strong{color:#d7efa9}
+#priority{padding:12px 20px;background:var(--wash);font-size:15px;font-weight:700;color:var(--pine)}
+#analytics .bi-scope{padding-block:6px}
+#analytics .bi-status-btn{border-bottom:1px solid var(--line81)}
+#analytics .bi-track span{background:var(--pine)}
+#analytics .bi-distribution{height:42px}
+#analytics .bi-table{scroll-padding-top:48px}
+#analytics .bi-quality small{letter-spacing:.06em}
+#analytics #biReview[aria-pressed=true],#prompt .stepBar button[aria-pressed=true],#responsive #rsPresets button[aria-pressed=true],#rsDownload,#prompt #copyPrompt,#analytics #exportCsv{background:#205748;color:white;border-color:#205748}
+#prompt .brief-grid{align-items:start}
+#prompt .brief-toolbar{background:var(--paper)}
+#prompt .brief-toolbar label{flex:1}
+#prompt .brief-toolbar p{text-align:right}
+.stepBar{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:18px}
+.stepBar button{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.stepBar small{font-size:11px}
+#prompt .brief-editor textarea{font:14px/1.45 Manrope,sans-serif;padding:10px 12px;background:var(--paper81);resize:vertical}
+#prompt :is(#p3,#p7){min-height:116px}
+#promptResult{height:340px;min-height:230px;padding:18px;background:#123730;color:#f4f7ed;border:0;font-size:13px;line-height:1.6;scrollbar-color:#73988c #163c35}
+#prompt .brief-output{padding-bottom:10px}
+#prompt .brief-output>.brief-actions{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 6px}
+#prompt .brief-save{margin-top:12px}
+#prompt #findGap{margin-bottom:10px}
+#prompt .brief-meta a,#prompt .brief-toolbar a{color:var(--pine);text-decoration:underline}
+#prompt .brief-progress span{background:var(--pine)}
+#prompt :is(#editor83,#brief-review){scroll-margin-top:22px}
+#responsive .rs-workspace{grid-template-columns:clamp(252px,22vw,296px) minmax(0,1fr)}
+#responsive .rs-toolbar{padding:12px 16px;background:#163c35;color:white;margin:0}
+#responsive .rs-toolbar :is(span,small){color:#d7efa9}
+#responsive .rs-toolbar strong{color:white;font-size:19px}
+.scrub{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;font-weight:700}
+#rsSweep{flex:1;width:0;min-width:50px;height:34px;accent-color:var(--pine)}
+#rsRepair{margin-bottom:10px}
+#responsive .rs-presets button{padding-inline:3px}
+#responsive .rs-controls input[type=range]{height:26px}
+#responsive .rs-canvas{background-color:var(--paper81)}
+#responsive .rs-diagnostics strong{color:var(--pine)}
+#responsive .rs-diagnostics .rs-warning{color:var(--rs-alert)}
+@media(max-width:760px){
+ #responsive .rs-workspace{grid-template-columns:minmax(0,1fr)}
+ #prompt .brief-toolbar p{text-align:left}
+ #prompt .stepBar button{padding:7px;font-size:12px}
+ #prompt .brief-actions button{padding-inline:7px}
+ #prompt .brief-save .brief-actions{justify-content:flex-start;gap:6px}
+ #responsive .rs-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+ #responsive .rs-controls>*{grid-column:1/-1;margin:0}
+ #responsive .rs-controls label:has(output){grid-column:1}
+ #responsive .rs-controls input[type=range]{grid-column:2;margin:0}
+ #responsive .rs-controls .rs-check{margin:0}
+ #responsive .rs-controls h4{padding-top:4px}
+ .scrub{gap:5px;flex-wrap:wrap}
+ .scrub label{width:100%}
+ #responsive .rs-toolbar{gap:4px;padding:10px}
+ #analytics .bi-filters label,#analytics .bi-detail label{min-width:0}
+ #analytics :is(input,select){width:100%}
+ #analytics .bi-table table{min-width:0}
+ #analytics .bi-table thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ #analytics .bi-table tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:9px 12px;gap:6px}
+ #analytics .bi-table td{padding:0;border:0;overflow-wrap:anywhere}
+ #analytics .bi-table td:first-child{font-weight:bold}
+ #analytics .bi-table td:nth-child(even){text-align:right}
+ #analytics .bi-table :is(td:last-child,.bi-empty){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .brief-progress span,.bi-track span{transition:width .2s}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#analytics,#prompt,#responsive) *{animation:none!important;transition:none!important}
+}
+#prompt :is(.brief-section-title,.brief-save) h3{margin:3px 0;font:700 17px/1.3 Manrope,sans-serif;letter-spacing:-.025em;color:var(--ink81)}
+#analytics .bi-title select{width:auto}
+#analytics .bi-head{padding-block:12px}
+#responsive .rdp-art{background:#99c2bd}
+@media(max-width:760px){
+ #prompt .brief-toolbar label{flex:1 0 100%}
+ #prompt .brief-toolbar select{width:100%}
+ #prompt .brief-toolbar button{flex:1}
+ #analytics .bi-filters,#analytics .bi-detail{grid-template-columns:minmax(0,1fr)}
+ #analytics .bi-filters>button,#analytics .bi-detail>button{width:100%}
+}

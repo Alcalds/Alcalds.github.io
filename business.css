@@ -1,0 +1,104 @@
+/* Shared paper and ink, scoped to the two business studies. */
+.lab-workbench :is(#pricing,#automation).lab-section{
+ --text:var(--ink81);--muted:var(--sub81);--border:var(--line81);
+ --surface:#fff;--bg:var(--paper81);--accent:#215e4b;--accent-soft:#e0efe6;
+ --flow-line:var(--border);--flow-surface:var(--surface);--flow-ink:var(--text);
+ --flow-muted:var(--muted);--flow-accent:var(--accent);--flow-canvas:#e4ebe6;
+ --flow-node:var(--surface);--flow-log:#112d29;
+ font:16px/1.45 Manrope,sans-serif;color:var(--text);background:var(--bg);
+ padding:clamp(24px,3vw,44px) 0;scroll-margin-top:0
+}
+.lab-workbench.dark :is(#pricing,#automation).lab-section{
+ --surface:#1d332f;--accent:#b7e3ce;--accent-soft:#2c5046;--flow-canvas:#11201e
+}
+:is(#pricing,#automation) .container{width:min(91%,1160px);max-width:none}
+:is(#pricing,#automation) :is(h2,h3,button,input){font-family:inherit}
+:is(#pricing,#automation) h2{font-size:clamp(2rem,4vw,3.65rem);font-weight:700;line-height:1.12;letter-spacing:-.06em;color:var(--text)}
+:is(#pricing,#automation) h2 em{font:italic 1em Lora,serif;color:var(--muted)}
+#automation .flow-intro{margin:0 0 24px}
+#automation .qs-tag,.qs-head .qs-tag{margin:0 0 8px;font:600 12px/1.4 monospace;color:var(--accent)}
+.flow-intro>p,.qs-head>p{font-size:15px;line-height:1.55;color:var(--muted)}
+#pricing .qs-workspace{align-items:stretch;gap:0}
+#pricing .qs-form{padding:clamp(14px,2vw,28px)}
+.qs-error:empty{display:none}
+.qs-tiers{margin-top:12px}
+#quoteHint{font-size:14px;font-weight:bold;color:var(--accent)}
+#pricing .qs-option small{font-size:12px}
+#pricing .qs-tiers .is-current{background:#24564b;color:white;box-shadow:none}
+#pricing .qs-receipt{background:#163c35;color:#f5faf4;padding:clamp(20px,2.6vw,40px);border:none;box-shadow:none}
+#pricing .qs-receipt :is(h3,.qs-total strong,dd,dt){color:inherit}
+#pricing .qs-receipt :is(.qs-receipt-top,#quoteSummary,.qs-total span,.qs-total small,.qs-receipt-note){color:#cde3d9;border-color:#72958b}
+#pricing .qs-receipt h3{font:italic 2rem/1.25 Lora,serif}
+#pricing .qs-lines>div{font-size:15px}
+#pricing .qs-saving{color:#ceef9e}
+#pricing .qs-total{border-color:#94b1a8}
+#pricing .qs-total strong{font:700 clamp(2.6rem,4vw,3.8rem)/1.15 Manrope,sans-serif;letter-spacing:-.055em}
+#pricing .qs-saved{background:none;color:#ceef9e;padding:0;margin:8px 0 20px;font-size:14px}
+#pricing .qs-receipt button{width:100%;padding:12px 16px;font-size:14px;cursor:pointer;min-height:46px;border:1px solid #93b3a8;background:transparent;color:white;border-radius:4px}
+#pricing #quoteDownload{background:#d7efa9;border-color:transparent;color:#15322e;margin-top:10px}
+#pricing #comparison:not(:empty){margin-top:12px;font-size:13px;line-height:1.65}
+#comparison strong{display:block;color:#d7efa9}
+#pricing .qs-receipt :focus-visible{outline-color:white}
+#pricing .qs-receipt button:disabled{opacity:.55;cursor:not-allowed}
+#pricing #pinQuote:enabled:hover{background:#28554a}
+#pricing #quoteDownload:enabled:hover{background:#efffcf}
+#automation .flow-top{border:0}
+#batchProgress{appearance:none;width:100%;height:5px;display:block;border:none;background:var(--flow-canvas);accent-color:var(--accent)}
+#batchProgress::-webkit-progress-bar{background:var(--flow-canvas)}
+#batchProgress::-webkit-progress-value{background:var(--accent)}
+#automation .flow-actions button{min-height:44px;font-size:14px}
+#automation .flow-actions button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}
+#automation #playFlow{background:#204d42;color:white;border-color:#204d42;min-width:120px}
+#automation #flowReset{margin-left:auto}
+#automation .flow-node.is-visited{background:var(--accent-soft)}
+#automation .flow-node.is-active{background:#174d42;color:#fff;box-shadow:none}
+#automation .flow-branches .flow-node.is-active{background:#77421a}
+#automation .flow-node.is-active :is(span,strong,small){color:white}
+#automation .flow-node.is-active:after{content:'◆';position:absolute;top:6px;right:7px;color:#d7efa9}
+#automation .flow-node small{color:var(--muted)}
+#automation .flow-node{border-radius:6px}
+#automation .flow-branches .flow-node{padding:8px 10px}
+#automation .flow-metrics strong{font:700 1.6rem/1.2 Manrope,sans-serif}
+#automation #decision{padding:12px;background:var(--accent-soft);color:var(--text);font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+#automation .flow-record[aria-pressed=true]{background:var(--accent-soft);color:var(--text);box-shadow:inset 3px 0 var(--accent)}
+#automation .flow-record:focus-visible{outline-offset:-3px}
+@media(min-width:940px){
+ .qs-options{grid-template-columns:1fr 1fr}
+ #pricing .qs-options .qs-option{grid-template-columns:20px 1fr;gap:6px}
+ #pricing .qs-options b{grid-column:2;text-align:left;font-size:19px}
+ #pricing .qs-options b small{display:inline;margin-left:5px}
+}
+@media(max-width:850px){
+ #automation .flow-map .flow-arrow,#automation .flow-node small{display:none}
+ #automation .flow-map .flow-node{padding:9px 14px;align-items:center}
+ #automation .flow-branches .flow-node{min-height:62px}
+ #automation .flow-canvas-caption{min-height:40px}
+ #automation .flow-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ #automation .flow-actions button{width:100%;min-width:0!important;font-size:13px;padding:6px}
+ #automation .flow-metrics strong{font-size:1.2rem}
+ #automation .flow-top{flex-direction:row;align-items:center}
+ #automation .flow-local{max-width:17ch}
+ #automation .flow-lower{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ #automation .flow-node,#pricing .qs-option,#pricing .qs-tiers div,#batchProgress::-webkit-progress-value{transition:background-color .18s,width .25s}
+}
+#queue{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 0 20px}
+#automation #queue button{padding:6px 0;min-width:0;display:grid;gap:3px;min-height:46px}
+#queue span{font-size:11px;font-weight:400}
+#automation #queue button[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
+#automation #queue button:hover{text-decoration:underline}
+#automation #queue .result-filed{color:#184a38;background:#cfebda}
+#automation #queue :is(.result-review,.result-failed){color:#733518;background:#ffe1bf}
+#automation #queue :is(.result-duplicate,.result-skipped){color:#364450;background:#dee4ed}
+#automation #queue .result-processing{color:white;background:#245646}
+#automation #queue button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+#automation .flow-canvas-caption{letter-spacing:.02em;font-size:12px}
+@media(max-width:850px){
+ #queue{grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+ #automation .flow-canvas-caption{min-height:54px;margin-bottom:4px}
+}
+@media(max-width:365px){#queue span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){
+ :is(#pricing,#automation) *{transition:none!important;animation:none!important}
+}

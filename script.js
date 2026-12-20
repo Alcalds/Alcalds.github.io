@@ -10,7 +10,7 @@ function closeMenu() {
   navMenu.classList.remove("open");
   menuButton.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Open navigation");
+  menuButton.setAttribute("aria-label", "Open navigation menu");
   document.body.classList.remove("menu-open");
 }
 
@@ -19,7 +19,7 @@ menuButton?.addEventListener("click", () => {
   navMenu.classList.toggle("open", willOpen);
   menuButton.classList.toggle("open", willOpen);
   menuButton.setAttribute("aria-expanded", String(willOpen));
-  menuButton.setAttribute("aria-label", willOpen ? "Close navigation" : "Open navigation");
+  menuButton.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
   document.body.classList.toggle("menu-open", willOpen);
 });
 

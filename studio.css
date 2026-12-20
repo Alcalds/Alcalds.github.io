@@ -1,0 +1,82 @@
+@font-face{font-family:Manrope;src:url(assets/Manrope_400Regular.woff);font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/Manrope_700Bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(assets/Lora_400Regular_Italic.woff);font-style:italic;font-display:swap}
+body.lab-workbench{background:#f5f5f1;--paper81:#f5f5f1;--ink81:#182825;--line81:#c1cdc5;--sub81:#405e54}
+body.lab-workbench.dark{background:#142622;--paper81:#142622;--ink81:#eff4ed;--line81:#577269;--sub81:#bbd4c7}
+.lab-workbench .site-header{background:var(--paper81);color:var(--ink81);font-family:Manrope,sans-serif}
+.atelier{display:grid;grid-template-columns:minmax(285px,.8fr) minmax(0,2fr);gap:4%;width:min(91%,1350px);margin:clamp(22px,3vw,50px) auto 50px;color:var(--ink81);font:16px/1.5 Manrope,sans-serif}
+.atelier :is(h1,h2,p,figure,fieldset,legend){margin:0;padding:0;color:inherit;font-family:inherit}
+.atelier h1{font-size:clamp(3.8rem,5.5vw,5.6rem);font-weight:700;line-height:1.08;letter-spacing:-.073em}
+.atelier h1 em{color:var(--sub81);font:italic .92em Lora,serif}
+.directory>p{margin:15px 0 26px;color:var(--sub81);max-width:37ch}
+.atelier details{background:none;border:0;border-top:1px solid var(--line81);padding:0;border-radius:0}
+.atelier summary{font:700 .87rem/1.4 Manrope,sans-serif;cursor:pointer;min-height:46px;align-content:center;color:var(--ink81)}
+.directory nav a{border-top:1px solid var(--line81);display:flex;justify-content:space-between;align-items:center;padding:13px 4px;text-decoration:none;color:inherit;font-weight:700;gap:6px}
+.directory nav a:hover,.directory nav a:focus-visible{background:#80af981e}
+.directory small{display:block;color:var(--sub81);font-size:.82rem;font-weight:400}
+.lagoon{min-width:0;scroll-margin-top:90px}
+.studio-heading,.mix label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.studio-heading{margin-bottom:15px}
+.studio-heading p{font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--sub81)}
+.atelier h2{font-size:clamp(1.65rem,2.5vw,2.25rem);font-weight:700;letter-spacing:-.05em;line-height:1.15;margin-top:5px}
+.atelier button{min-height:44px;border:1px solid var(--line81);background:transparent;color:inherit;font:700 .87rem Manrope,sans-serif;padding:8px 12px;border-radius:4px}
+#sceneReset{white-space:nowrap}
+#sceneView{touch-action:pan-y pinch-zoom;cursor:grab;border-radius:5px;aspect-ratio:2.05;--sky-top:#579bb5;--sky-bottom:#ffe9ae;--water-top:#82cec0;--water-bottom:#166665;--fore:#103735;--leaf:#205044;--ridge-front:#407c78;--ridge-back:#83aaa0}
+#sceneView[data-scene=gold]{--sky-top:#965574;--sky-bottom:#ffb35b;--water-top:#ffb667;--water-bottom:#70425a;--fore:#281d36;--leaf:#463040;--ridge-front:#754361;--ridge-back:#bd6660}
+#sceneView[data-scene=night]{--sky-top:#09172f;--sky-bottom:#477c92;--water-top:#3e8094;--water-bottom:#0b203e;--fore:#08192a;--leaf:#122737;--ridge-front:#1e425d;--ridge-back:#325777}
+#sceneView[data-scene=gold] .ss-sun{transform:translateY(91px)}
+#sceneView[data-scene=night] .ss-sun{transform-origin:595px 120px;transform:scale(.78)}
+#sceneView .ss-reflection,#sceneView .ss-branches,#sceneView .ss-leaves{display:none}
+#sceneView.flat .ss-layer{transform:translateX(calc(var(--view)*9px))}
+#sceneView #palms path,#sceneView #ripples path{transition:fill var(--duration)}
+#sceneView .ss-scene-label{display:none}
+#sceneView .ss-view-label{display:block;bottom:9px;right:9px}
+.atelier #scene-description{font:400 .8rem Manrope,sans-serif;color:var(--sub81);margin:8px 0 14px}
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.mix fieldset,.mix .ss-readout{grid-column:1/-1;border:0;min-width:0}
+.mix legend,.mix .ss-readout{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.mix .ss-palette{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mix .ss-palette button{display:flex;align-items:center;justify-content:center;gap:7px}
+.mix .ss-palette button span{background:var(--sw);display:block;border-radius:50%;width:12px;height:12px}
+.mix button[aria-pressed=true]{background:#214b42;color:white;border-color:#8cb3a6}
+.mix label{font-size:.9rem;font-weight:bold}
+.mix output,.mix .ss-help,.mix .ss-scale{font:400 .78rem/1.45 Manrope,sans-serif;color:var(--sub81)}
+.mix input[type=range]{width:100%;margin:0;min-height:32px;padding:0;accent-color:#487f70;cursor:pointer}
+.mix .ss-scale{display:flex;justify-content:space-between}
+.mix .ss-check{justify-content:start;min-height:44px}
+.mix input[type=checkbox],.inspection input{width:18px;height:18px;accent-color:#376355}
+.atelier .inspection{margin-top:14px}
+.inspection p,.inspection label{display:block;font-size:.9rem;margin-bottom:12px}
+.inspection a{color:var(--sub81);text-decoration:underline}
+.lagoon .lab-traverse{margin-top:14px}
+@media(max-width:880px){
+.atelier{display:block;margin-top:20px}
+.directory>p{margin:6px 0 12px;max-width:none;font-size:.91rem}
+.directory h1{font-size:3.2rem}
+.directory details{border-bottom:1px solid var(--line81);margin-bottom:18px}
+.studio-heading p{font-size:.6rem}
+.atelier h2{font-size:1.46rem}
+#sceneView{aspect-ratio:1.55}
+.mix{gap:12px}
+.mix .ss-palette button{font-size:.77rem;padding:5px 2px;gap:4px}
+.mix label{font-size:.8rem;flex-wrap:wrap;gap:3px}
+.mix .ss-help,.mix .ss-check{grid-column:1/-1}
+.mix .ss-check{min-height:32px}
+}
+@media(max-width:460px){.range label{display:grid}.mix .ss-palette button span{width:8px;height:8px}.atelier #sceneReset{padding:4px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){#sceneView *{transition:none!important}}
+.lab-workbench .site-header .brand-mark{background:#24453f;color:#edf6ef;border-radius:45% 45% 45% 3px;font:italic bold 28px Georgia}
+.lab-workbench .site-header .brand-mark span{display:none}
+.lab-workbench .site-header .nav-menu a.active,.lagoon .lab-traverse a{color:var(--sub81)}
+.lab-workbench .site-header .nav-menu a.active::after{background:var(--sub81)}
+.lab-workbench .atelier{padding-top:68px;margin-top:clamp(26px,3vw,45px)}
+.directory nav a>span:last-child{font-family:Arial,sans-serif}
+.directory details{scroll-margin-top:100px}
+#sceneView .ss-tree-lines{opacity:.38}
+#sceneView .ss-stars{pointer-events:none}
+#sceneView .ss-view-label{font:11px Manrope,sans-serif}
+@media(max-width:880px){.lab-workbench .atelier{padding-top:80px;margin-top:16px}.directory h1{font-size:2.9rem}.mix .ss-scale{display:none}.mix .ss-palette button{min-height:44px}}
+.ss-canopy path{transition:fill var(--duration)}
+.lab-workbench,.lab-workbench .site-header,.lab-workbench .site-header a,.atelier :is(h1,h2,p,a,summary){transition:none!important}
+@media(prefers-reduced-motion:reduce){html:has(.atelier){scroll-behavior:auto!important}}
+.atelier #scene,.atelier #experiment-index{scroll-margin-top:0}

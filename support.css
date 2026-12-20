@@ -1,0 +1,22 @@
+@font-face{font-family:Manrope;src:url(assets/Manrope_400Regular.woff);font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/Manrope_700Bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(assets/Lora_400Regular_Italic.woff);font-style:italic;font-display:swap}
+body.v14 {
+  --bg:#f5f5f1; --surface:#fff; --surface-soft:#e6eee8; --text:#182825; --muted:#455853;
+  --primary:#204b40; --primary-deep:#132f29; --accent:#204b40; --border:#cbd0ca;
+  --folio-blue:var(--primary);
+  font-family:Manrope,Arial,sans-serif;
+  display:flex; flex-direction:column; align-items:stretch; min-height:100vh;
+}
+body.v14.dark {
+  --bg:#132421; --surface:#1d312d; --surface-soft:#263e39; --text:#f5f5f1;
+  --muted:#c0d3cb; --primary:#b3dfc9; --primary-deep:#d9f5e5; --accent:#b3dfc9; --border:#49605a;
+}
+body.v14 main {flex:1; width:100%}
+body.v14 .brand-mark {border-radius:50% 50% 50% 0; background:#204b40;color:white}
+body.v14 h1,body.v14 h2,body.v14 .brand,body.v14 .nav-menu {font-family:Manrope,Arial,sans-serif}
+body.v14 h1 em {font-family:Lora,Georgia,serif}
+body.v14 .rq-thanks h1 {max-width:16ch; font-weight:700}
+body.v14 :focus-visible {outline:3px solid currentColor; outline-offset:4px}
+body.v14 .v-button,body.v14 .rq-primary {background:var(--primary);border-color:var(--primary);color:var(--bg)}
+body.v14 .v-button:hover,body.v14 .rq-primary:hover {background:var(--primary-deep);border-color:var(--primary-deep)}

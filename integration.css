@@ -1,0 +1,64 @@
+/* Shared Lab controls. Leave the experiment canvases and the rest of the portfolio independent. */
+.lab-workbench #menuButton{width:44px;height:44px;align-content:center;padding:0 7px}
+.lab-workbench .nav-menu a{min-height:40px;display:flex;align-items:center}
+.lab-workbench :is(.lab-section,.directory,.lagoon) summary{padding-block:10px;min-height:42px;cursor:pointer}
+.lab-workbench :is(.lab-section,.lagoon) input[type=range]{min-height:34px;cursor:pointer}
+.lab-workbench :is(.lab-section,.lagoon) :is(.rs-check,.ss-check,.inspection label){min-height:38px;align-items:center}
+.lab-workbench .lab-traverse{border-color:var(--line81);padding-top:14px;gap:10px}
+.lab-workbench .lab-traverse a{font:700 15px/1.35 Manrope,sans-serif;min-height:62px;color:var(--ink81);padding:8px}
+.lab-workbench .lab-traverse a small{font-size:12px;color:var(--sub81)}
+.lab-workbench .lab-traverse .lab-traverse-index{background:#204d42;color:white;border:0;border-radius:5px;padding-inline:18px}
+.lab-workbench .lab-traverse .lab-traverse-index small{color:#d7efa9}
+.lab-workbench .lab-traverse a:hover{background:#204d4215;text-decoration:underline;text-underline-offset:4px}
+.lab-workbench .lab-traverse .lab-traverse-index:hover{background:#163c35}
+.lab-workbench :is(a,summary,input,button,select,textarea,[tabindex="0"]):focus-visible{outline:3px solid var(--sub81);outline-offset:3px}
+.lab-workbench .lab-section :is(.bi-notes,.flow-notes,.rs-notes,.brief-notes,.qs-notes) a{display:inline-block;padding-block:6px;text-underline-offset:3px}
+#automation :is(.flow-inspector pre,.flow-log ol),#responsive #rsCode{font-size:13px;line-height:1.55;tab-size:2}
+#automation :is(.flow-node span,.flow-result,.flow-record small,#queue span,.flow-metrics small),
+#analytics :is(.bi-pill,.bi-title small,.bi-export small),#responsive :is(.rs-hint,.rs-diagnostics small){font-size:12px;line-height:1.45}
+#automation .flow-node.is-active:after{top:2px;right:3px}
+#automation .flow-map .flow-node.is-active{border-left:4px solid #bfdd89}
+#automation .flow-record strong{font-size:14px}
+#analytics .bi-table table{font-size:14px}
+#analytics .bi-table td:nth-child(4){white-space:nowrap}
+#analytics .bi-period-label{min-height:42px}
+#analytics .bi-pill{display:inline-block;padding:4px 8px;border-radius:4px}
+#pricing .qs-form legend,#pricing .qs-tiers small,#pricing .qs-disclaimer,#pricing .qs-hint,#prompt .brief-editor label small,#prompt .brief-save p,#prompt .brief-hint{font-size:13px}
+#responsive .rs-toolbar{gap:6px}
+#responsive .rs-diagnostics strong{font-size:14px;line-height:1.35}
+#responsive .rs-diagnostics>div{min-width:0;overflow-wrap:anywhere}
+#responsive .rs-controls .rs-check{display:flex}
+#responsive #rsFit{width:18px;height:18px}
+#responsive .rs-canvas:focus-visible,#responsive .rdp-preview:focus-visible,#automation #autoLog:focus-visible{outline-offset:-3px;outline-color:#be8f36}
+@media(max-width:760px){
+ .lab-workbench .lab-traverse{grid-template-columns:1fr 1fr;gap:7px}
+ .lab-workbench .lab-traverse .lab-traverse-index{grid-column:1/-1;grid-row:1;flex-direction:row;justify-content:space-between;align-items:center;min-height:44px;padding-inline:12px}
+ .lab-workbench .lab-traverse a{padding-inline:2px;font-size:14px}
+ .lab-workbench .lab-traverse a small{font-size:11px}
+ .lab-workbench :is(#automation,#pricing,#analytics,#prompt,#responsive) button{min-height:44px}
+ .lab-workbench :is(#prompt,#analytics,#responsive) :is(input[type=number],input[type=search],select,.brief-editor textarea){font-size:16px}
+ #analytics .bi-table{max-height:355px}
+ #analytics .bi-table tr{padding:12px;grid-template-columns:minmax(0,1fr) auto}
+ #analytics .bi-table td:first-child{font-size:16px}
+ #analytics .bi-table td:last-child:not(.bi-empty){font-size:13px;color:var(--bi-muted)}
+ #analytics .bi-table td:last-child:not(.bi-empty):before{content:"Check · "}
+ #analytics .bi-table td:nth-child(2){color:var(--bi-muted)}
+ #automation .flow-inspector pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ #automation .flow-canvas-caption{font-size:13px;min-height:64px}
+ #automation .flow-map .flow-node{padding:10px;grid-template-columns:1fr 1fr}
+ #automation .flow-map .flow-node span{padding-right:4px}
+ #automation #queue button{min-height:52px}
+ #responsive .rs-diagnostics{display:block}
+ #responsive .rs-diagnostics>div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--line81)}
+ #responsive .rs-diagnostics strong{text-align:right}
+ #responsive .rs-toolbar>span{font-size:12px}
+ #responsive .rs-presets button{font-size:14px}
+ #responsive .rs-canvas{padding:5px}
+}
+@media(max-width:395px){
+ #automation #queue{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #automation #queue button{display:flex;align-items:center;justify-content:space-between;padding:6px;min-height:44px;flex-wrap:wrap}
+ #automation .flow-actions{grid-template-columns:repeat(2,1fr)}
+ #responsive .rs-controls label:has(output){font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){body.lab-workbench,body.lab-workbench *{transition-duration:0s!important;animation-duration:0s!important}}
