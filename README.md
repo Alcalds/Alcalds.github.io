@@ -1,48 +1,73 @@
-# Joselito R. Alcalde - Professional Portfolio v13 (25 November 2026)
+# Joselito R. Alcalde
 
-## Professional positioning
-**Website Designer & Digital Solutions Specialist**  
-Wix Studio Development · Workflow Automation · Data Reporting
+**Web Developer & Digital Solutions Specialist** · Philippines  
+Portfolio V15.0 — Signature Edition
 
-Revised from the user-supplied V12 portfolio ZIP; this is a static website ready for GitHub Pages deployment **after owner review**. Original functional structure was retained: homepage, work hub, original case studies, navigation, light/dark switch, contact workflow, downloads, favicon, 404 page, thanks page, robots and sitemap.
+[Portfolio](https://alcalds.github.io/) · [Recruiter View](https://alcalds.github.io/recruiter.html) · [Selected Work](https://alcalds.github.io/work-samples.html) · [Digital Lab](https://alcalds.github.io/digital-lab.html) · [Contact](https://alcalds.github.io/#contact)
 
-## Project status / publication boundaries
+I build and maintain responsive websites, automate document intake and turn recurring reports into information people can act on. This portfolio brings those three parts of my work together.
 
-**Kingfisher Park — live client website**: https://www.kingfisherpark.com/  
-New case study `kingfisher-park-case-study.html` presents multi-page Wix Studio implementation, custom interactions, Wix Bookings configuration and maintenance. It does **not** say that payment checkout or specialized BERAE pricing is complete.
+If you’re hiring, **Recruiter View** is the quickest way to find my experience, client work, résumé, CV and contact details. For a closer look at how I solve problems, start with one of the case studies below.
 
-**Regalo ng Kilit Foundation — in development**: https://magicalkingfisherp.wixstudio.com/regalongkilit  
-New case study `rnk-foundation-case-study.html` is explicitly marked incomplete; the project is not claimed as launched with a custom domain. The preview URL was supplied by the portfolio owner; verify whether the client authorizes linking to the work in progress.
+## Client websites
 
-**Privacy choice:** Project **names and text descriptions only**. No client project screenshots, client logos or copied image assets are included. This draft does not imply a documented client endorsement; check client permission prior to publishing client names, details and public links.
+| Project | What to explore |
+| --- | --- |
+| [Kingfisher Park](https://www.kingfisherpark.com/) | Follow a visitor from exploring the park to comparing activities and checking a booking date. The [case study](kingfisher-park-case-study.html) shows how I organized that journey across desktop and mobile using Wix Studio, Velo and Wix Bookings. |
+| [Regalo ng Kilit Foundation](https://regalongkilit.org/) | Explore the [four-chapter homepage](rnk-foundation-case-study.html) and see how I used layered scenes and responsive navigation to introduce the foundation’s biodiversity work and community programs. |
 
-**Other case studies remain intact**: automation, reporting, documentation, Cerberus construction concept (clearly labeled), and the professional portfolio itself. Existing employment dates and source-dependent historical metrics were preserved and dated instead of being silently updated.
+The previews show captured website states. For current content and booking availability, visit the client websites directly.
 
-## New/revised files
+## Automation, reporting and documentation
 
-- `index.html` - balanced hero, real Wix projects first, improved capabilities and role options.
-- `work-samples.html` - featured Wix Studio client website case studies, plus all three legacy evidence pages.
-- `kingfisher-park-case-study.html` - text-only Kingfisher Park project case study.
-- `rnk-foundation-case-study.html` - text-only RNK work-in-progress case study.
-- `styles.css?v=13` and `script.js?v=13` - preserved V12 behavior with additional project styling and inquiry types.
-- `assets/images/joselito-alcalde.webp` - optimized version of the supplied portrait, without changing the person's facial features.
-- `assets/images/social-preview.jpg` - revised social preview using supplied portrait.
-- `assets/documents/Joselito_Alcalde_Public_Resume.pdf`, `.docx` - revised public résumé.
-- `assets/documents/Joselito_Alcalde_Public_CV.pdf`, `.docx` - revised public CV.
-- `sitemap.xml` - new site-specific case studies and updated lastmod date.
+My public-service work involved recurring submissions from 18 reporting units. The following examples explain how I handled missing information, duplicate records and document quality while keeping operational records private.
 
-## Practical verification before deployment
+- [Email and document automation](automation-case-study.html) follows a message from Gmail through attachment handling in Drive to registration in Sheets.
+- [Data consolidation and reporting](data-reporting-case-study.html) shows how I standardized submissions and identified records requiring follow-up.
+- [Document editing and layout](documentation-formatting-case-study.html) compares source text with an edited version and a formatted PDF.
 
-1. Review all client-project wording, especially in-development status and the unfinished booking/payment work.
-2. Obtain permission for public project write-ups and the RNK development-preview link (if not already granted).
-3. Review the final résumé and CV for exact job wording and dates. No personal phone number or street address appears.
-4. Upload all extracted files to GitHub Pages root (`Alcalds.github.io` repository, main branch), not the ZIP itself.
-5. Check home, work samples, both new case studies, existing three case studies, theme toggle, mobile menu, contact form and résumé/CV downloads on actual devices.
-6. Submit a test contact form; if FormSubmit activation is required, confirm it through the original inbox.
-7. Publish a new GitHub commit and, after the new pages are indexed, review Search Console if connected.
+The interactive reconstructions use fictional records. The case studies identify historical work separately.
 
-## Deployment
+## Digital Lab
 
-Suggested commit message: `Revise portfolio v13 - Wix Studio client projects and digital solutions positioning`
+Six independent browser experiments let you test a decision and see its consequences. The examples use illustrative prices, simulated messages and synthetic reporting data.
 
-Source folder is deployable without a build step. Links to Wix sites may be blocked by automated web tools; verify them in a normal browser before sharing publicly.
+| Experiment | Try it |
+| --- | --- |
+| [Cinematic Scene Builder](https://alcalds.github.io/digital-lab.html#scene) | Change the lighting, move the viewpoint and turn off depth to compare the layers. |
+| [Dynamic Pricing Engine](https://alcalds.github.io/digital-lab.html#pricing) | Pin a four-person quote, increase the group to six and compare the total with the price per person. |
+| [Automation Workflow Simulator](https://alcalds.github.io/digital-lab.html#automation) | Process the queue, inspect a duplicate and retry a failed save. |
+| [Interactive Analytics Dashboard](https://alcalds.github.io/digital-lab.html#analytics) | Filter by month and category, inspect exceptions and export the matching rows as CSV. |
+| [Structured AI Prompt Builder](https://alcalds.github.io/digital-lab.html#prompt) | Load a template, remove a required instruction and use the review step to find the gap. Prompts are assembled locally without calling an AI model. |
+| [Responsive Design Playground](https://alcalds.github.io/digital-lab.html#responsive) | Narrow the preview, repair an overflowing layout and download the resulting CSS. |
+
+## How the portfolio works
+
+The portfolio uses HTML, CSS and vanilla JavaScript on GitHub Pages. It requires no package installation or build step. I used AI assistance for development and troubleshooting. The portfolio code is separate from the Wix Studio implementations shown in the client case studies.
+
+| Files | Responsibility |
+| --- | --- |
+| `index.html`, `design.css`, `design.js` | Homepage layout, scroll-linked project previews and manual controls |
+| `work-samples.html`, `*-case-study.html` | Project index, client captures and interactive work samples |
+| `digital-lab.html`, `lab-integration.js`, `*-study.js` | Experiment navigation, browser interactions and exports |
+| `about.html`, `recruiter.html` | Professional background and direct access to application documents |
+| `script.js` | Shared navigation and theme preferences |
+| `assets/` | Images, video, local fonts and public PDFs |
+
+## Preview locally
+
+From the directory containing `index.html`, run the following command with Python 3 installed.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://127.0.0.1:8000/). Use the local navigation to explore your copy. The absolute links in this README open the public website, which may be running a different version.
+
+**The contact form can send real inquiries even during local previews.** Avoid submitting test messages. The Google Apps Script backend, private inquiry register and Gmail notifications are managed separately. If you save a prompt draft, it remains in that browser until you delete it or clear site data.
+
+## Credits and reuse
+
+Manrope and Lora are bundled under the SIL Open Font License 1.1. See the [Manrope license](assets/Manrope-license.txt) and [Lora license](assets/Lora-license.txt).
+
+Client branding, website captures, footage, personal photography and professional documents remain the property of their respective rights holders. Please obtain permission before reusing these materials.
